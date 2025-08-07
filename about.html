@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Art - About</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html" class="active">Gallery</a> <a href="contact.html">Contact</a>
+</nav>
+
+    <canvas id="interactive-canvas"></canvas>
+    
+    <div class="content-container about-page">
+        <h1 class="fade-in">About This Canvas</h1>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Concept</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>この作品は、「デジタルの無響室」をテーマにしています。静寂な宇宙空間に漂う微粒子が、ユーザーの操作（マウスカーソル）という微かな干渉によって、一時的な繋がりと形を生み出す様子を表現しました。</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Technology</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>このインタラクティブアートは、以下のウェブ技術を駆使して構築されています。</p>
+                    <div class="skills-container">
+                        <div class="skill">
+                            <div class="skill-name">HTML</div>
+                            <div class="skill-bar"><div class="skill-level html"></div></div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-name">CSS</div>
+                            <div class="skill-bar"><div class="skill-level css"></div></div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-bar"><div class="skill-level js"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Creator</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        ビジネスでは会計・財務・HRMのロジックを。<br>
+            プライベートでは、本、音楽、アート、デザインの感性を。<br><br>
+            私にとってプログラミングは、その両極を結びつけ、新たな価値を創造するための、生涯をかけた遊びです。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgm-player" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        ブラウザがオーディオ再生に対応していません。
+    </audio>
+
+    <div id="music-control-button">
+        <i class="fas fa-play"></i>
+        <i class="fas fa-pause"></i>
+    </div>
+    
+    <script src="script.js"></script>
+    </body>
+</html>

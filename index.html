@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Art - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&display=swap" rel="stylesheet">
+</head>
+<body>
+   <nav>
+    <a href="index.html" class="active">Home</a> <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+</nav>
+    <canvas id="interactive-canvas"></canvas>
+    
+    <div class="content-container">
+        <h1 class="fade-in">Whispering Void</h1>
+        <p class="fade-in">Where art and code intertwine.</p>
+    </div>
+   <audio id="bgm-player" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    ブラウザがオーディオ再生に対応していません。
+</audio>
+
+<div id="music-control-button">
+    <i class="fas fa-play"></i>
+    <i class="fas fa-pause"></i>
+</div>
+<script src="script.js"></script> 
+
+</body>
+</html>

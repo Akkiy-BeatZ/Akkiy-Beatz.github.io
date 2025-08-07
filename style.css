@@ -1,0 +1,320 @@
+/* 全体のスタイル設定 */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000010; /* 深い紺色 */
+    color: #f0f8ff; /* アリスブルー */
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden; /* スクロールバーを非表示に */
+}
+
+/* キャンバスを背景として全画面に固定 */
+#interactive-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1; /* テキストの背面に配置 */
+}
+
+/* コンテンツを画面中央に配置 */
+.content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* テキストのスタイル */
+h1 {
+    font-size: 4.5rem;
+    font-weight: 300;
+    margin: 0;
+    letter-spacing: 0.5rem;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    letter-spacing: 0.2rem;
+}
+
+/* テキストをフェードインさせるアニメーション */
+.fade-in {
+    animation: fadeInAnimation 3s ease-in-out forwards;
+    opacity: 0;
+}
+
+h1.fade-in {
+    animation-delay: 0.5s;
+}
+
+p.fade-in {
+    animation-delay: 1s;
+}
+
+@keyframes fadeInAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* 既存のCSSの下に、以下を追加してください */
+
+/* --- Navigation Menu --- */
+nav {
+    position: fixed; /* 画面上部に固定 */
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100; /* キャンバスや他の要素より手前に表示 */
+    background: rgba(10, 10, 30, 0.4); /* 半透明の背景 */
+    backdrop-filter: blur(10px); /* 背景をぼかす（すりガラス効果） */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav a {
+    color: #f0f8ff;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.1rem;
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* ホバー時に白く光る効果 */
+}
+
+/* 現在いるページを示す "active" スタイル */
+nav a.active {
+    color: #ffffff;
+    font-weight: bold;
+    cursor: default;
+}
+/* 既存のCSSの下に、以下を追加してください */
+
+/* --- Aboutページ専用スタイル --- */
+.about-page {
+    width: 80%;
+    max-width: 700px;
+}
+
+/* --- Accordion --- */
+.accordion {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.accordion-item {
+    background: rgba(10, 10, 30, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: none;
+    border: none;
+    color: #f0f8ff;
+    padding: 15px 20px;
+    width: 100%;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.accordion-header:hover {
+    background: rgba(40, 40, 80, 0.5);
+}
+
+.accordion-header .icon {
+    font-size: 1.5rem;
+    transition: transform 0.4s ease;
+}
+
+.accordion-header.active .icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+}
+
+.accordion-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 0 20px 15px 20px;
+    margin: 0;
+}
+
+
+/* --- Skills Bar --- */
+.skills-container {
+    padding: 0 20px 15px 20px;
+}
+
+.skill {
+    margin-bottom: 15px;
+}
+
+.skill-name {
+    color: #f0f8ff;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    letter-spacing: 0.1rem;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background: linear-gradient(90deg, #4d9de0, #87cefa);
+    border-radius: 5px;
+    width: 0; /* JSでアニメーションさせるため初期値は0 */
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); /* アニメーション効果 */
+}
+
+/* 各スキルの長さを設定 */
+.skill-level.html { width: 95%; }
+.skill-level.css { width: 90%; }
+.skill-level.js { width: 85%; }
+/* 既存のCSSの下に、以下を追加してください */
+
+/* --- Music Control Button --- */
+#music-control-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 200;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#music-control-button:hover {
+    transform: scale(1.1);
+}
+
+/* 再生中にボタンを回転させるアニメーション */
+#music-control-button.playing .fa-play {
+    display: none; /* 再生中は再生アイコンを隠す */
+}
+#music-control-button .fa-pause {
+    display: none; /* 停止中は停止アイコンを隠す */
+}
+#music-control-button.playing .fa-pause {
+    display: inline-block; /* 再生中は停止アイコンを表示 */
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* 既存のCSSの下に、以下を追加してください */
+
+/* --- Gallery Page --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 2rem;
+    padding: 0 1rem;
+}
+
+.gallery-item {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(135, 206, 250, 0.5); /* ライトスカイブルーの影 */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* アスペクト比を保ったままフィット */
+    display: block;
+}
+
+
+/* --- Contact Page --- */
+.contact-links {
+    margin-top: 3rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap; /* 画面が狭い時に折り返す */
+    justify-content: center;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    color: #f0f8ff;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 1rem;
+    min-width: 120px;
+}
+
+.contact-item:hover {
+    transform: translateY(-10px);
+    color: #ffffff;
+}
+
+.contact-item i {
+    font-size: 2.5rem; /* アイコンのサイズ */
+}
+
+.contact-item span {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1rem;
+}
